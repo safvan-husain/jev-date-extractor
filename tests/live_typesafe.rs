@@ -31,11 +31,7 @@ async fn run_cases(fixture: &str) {
 
     static CLIENT: OnceLock<TypeSafeClient> = OnceLock::new();
     let client = CLIENT.get_or_init(|| {
-        dotenvy::from_path(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../apps/backend/.env"
-        ))
-        .ok();
+        dotenvy::dotenv().ok();
         TypeSafeClient::from_env().expect("Configure TypeSafe for the live test")
     });
     let today = Date::from_calendar_date(2026, Month::November, 30).unwrap();
