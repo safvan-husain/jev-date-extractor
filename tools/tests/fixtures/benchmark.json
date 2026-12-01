@@ -1,5 +1,6 @@
 [
   {
+    "key": "001",
     "messages": [
       "Tuesday"
     ],
@@ -8,6 +9,7 @@
     ]
   },
   {
+    "key": "002",
     "messages": [
       "next Tuesday"
     ],
@@ -16,6 +18,7 @@
     ]
   },
   {
+    "key": "003",
     "messages": [
       "Check next Tuesday."
     ],
@@ -24,6 +27,7 @@
     ]
   },
   {
+    "key": "004",
     "messages": [
       "what about next tuesday?"
     ],
@@ -32,6 +36,7 @@
     ]
   },
   {
+    "key": "005",
     "messages": [
       "this Tuesday"
     ],
@@ -40,6 +45,7 @@
     ]
   },
   {
+    "key": "006",
     "messages": [
       "last Tuesday"
     ],
@@ -48,6 +54,7 @@
     ]
   },
   {
+    "key": "007",
     "messages": [
       "Is the doctor coming next Monday?"
     ],
@@ -56,6 +63,7 @@
     ]
   },
   {
+    "key": "008",
     "messages": [
       "Check Fri"
     ],
@@ -64,6 +72,7 @@
     ]
   },
   {
+    "key": "009",
     "messages": [
       "Can you check next Wed for the doctor?"
     ],
@@ -72,6 +81,7 @@
     ]
   },
   {
+    "key": "010",
     "messages": [
       "What about the Tuesday of next week?"
     ],
@@ -80,6 +90,7 @@
     ]
   },
   {
+    "key": "011",
     "messages": [
       "The doctor is coming on Tuesday next week"
     ],
@@ -88,6 +99,7 @@
     ]
   },
   {
+    "key": "012",
     "messages": [
       "Check next Tues please."
     ],
@@ -96,6 +108,7 @@
     ]
   },
   {
+    "key": "013",
     "messages": [
       "Check tomorrow"
     ],
@@ -104,6 +117,7 @@
     ]
   },
   {
+    "key": "014",
     "messages": [
       "Check the day after tomorrow"
     ],
@@ -112,6 +126,7 @@
     ]
   },
   {
+    "key": "015",
     "messages": [
       "Check today"
     ],
@@ -120,6 +135,7 @@
     ]
   },
   {
+    "key": "016",
     "messages": [
       "Was the doctor in yesterday?"
     ],
@@ -128,6 +144,7 @@
     ]
   },
   {
+    "key": "017",
     "messages": [
       "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
       "The doctor is scheduled for 1 day in that period.",
@@ -139,6 +156,7 @@
     ]
   },
   {
+    "key": "018",
     "messages": [
       "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
       "The doctor is scheduled for 1 day in that period.",
@@ -150,6 +168,7 @@
     ]
   },
   {
+    "key": "019",
     "messages": [
       "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
       "The doctor is scheduled for 1 day in that period.",
@@ -161,6 +180,7 @@
     ]
   },
   {
+    "key": "020",
     "messages": [
       "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
       "The doctor is scheduled for 1 day in that period.",
@@ -172,6 +192,7 @@
     ]
   },
   {
+    "key": "021",
     "messages": [
       "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
       "The doctor is scheduled for 1 day in that period.",
@@ -183,6 +204,7 @@
     ]
   },
   {
+    "key": "022",
     "messages": [
       "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
       "The doctor is scheduled for 1 day in that period.",
@@ -194,6 +216,7 @@
     ]
   },
   {
+    "key": "023",
     "messages": [
       "Is the doctor in next Tuesday?",
       "Could you share the doctor's ID?",
@@ -204,6 +227,7 @@
     ]
   },
   {
+    "key": "024",
     "messages": [
       "Is the doctor in?",
       "Could you share the dates or date range to check?",
@@ -214,6 +238,7 @@
     ]
   },
   {
+    "key": "025",
     "messages": [
       "Is the doctor in?",
       "Should I check next Tuesday?",
@@ -224,6 +249,7 @@
     ]
   },
   {
+    "key": "026",
     "messages": [
       "Is the doctor in?",
       "Should I check next Tuesday?",
@@ -235,6 +261,7 @@
     ]
   },
   {
+    "key": "027",
     "messages": [
       "Is the doctor in?",
       "Should I check next Tuesday?",
@@ -245,6 +272,7 @@
     ]
   },
   {
+    "key": "028",
     "messages": [
       "Check December 8, 2026."
     ],
@@ -253,6 +281,7 @@
     ]
   },
   {
+    "key": "029",
     "messages": [
       "Check 8 December"
     ],
@@ -261,6 +290,7 @@
     ]
   },
   {
+    "key": "030",
     "messages": [
       "Check December 8 and 10, 2026."
     ],
@@ -270,6 +300,7 @@
     ]
   },
   {
+    "key": "031",
     "messages": [
       "Check next Tuesday and next Thursday."
     ],
@@ -279,6 +310,7 @@
     ]
   },
   {
+    "key": "032",
     "messages": [
       "Check December 8 through December 10 inclusive."
     ],
@@ -289,6 +321,7 @@
     ]
   },
   {
+    "key": "033",
     "messages": [
       "Check next week"
     ],
@@ -303,6 +336,7 @@
     ]
   },
   {
+    "key": "034",
     "messages": [
       "Check next month"
     ],
@@ -341,36 +375,42 @@
     ]
   },
   {
+    "key": "035",
     "messages": [
       "Is the doctor coming?"
     ],
     "expected": []
   },
   {
+    "key": "036",
     "messages": [
       "Doctor: 507f1f77bcf86cd799439011"
     ],
     "expected": []
   },
   {
+    "key": "037",
     "messages": [
       "Is the doctor coming sometime soon?"
     ],
     "expected": []
   },
   {
+    "key": "038",
     "messages": [
       "Thanks, I'll tell you when to check."
     ],
     "expected": []
   },
   {
+    "key": "039",
     "messages": [
       "Check when the doctor is free."
     ],
     "expected": []
   },
   {
+    "key": "040",
     "messages": [
       "Don't check Tuesday. I'll send the date later."
     ],
@@ -379,6 +419,7 @@
     ]
   },
   {
+    "key": "041",
     "messages": [
       "I haven't chosen a date. Tuesday was just an example."
     ],
@@ -387,6 +428,7 @@
     ]
   },
   {
+    "key": "042",
     "messages": [
       "Tuesday was the day we spoke. When is the doctor coming?"
     ],
@@ -395,6 +437,7 @@
     ]
   },
   {
+    "key": "043",
     "messages": [
       "I might choose Tuesday or Wednesday, but don't check yet."
     ],
@@ -404,6 +447,7 @@
     ]
   },
   {
+    "key": "044",
     "messages": [
       "Check December 32."
     ],
@@ -412,6 +456,7 @@
     ]
   },
   {
+    "key": "045",
     "messages": [
       "Is the doctor in?",
       "Should I check next Tuesday?",
@@ -422,12 +467,14 @@
     ]
   },
   {
+    "key": "046",
     "messages": [
       "Patient is named Tuesday Jones. When is the doctor in?"
     ],
     "expected": []
   },
   {
+    "key": "047",
     "messages": [
       "No Tuesday. Next Wednesday works."
     ],
@@ -437,6 +484,7 @@
     ]
   },
   {
+    "key": "048",
     "messages": [
       "I meant next Thursday, not next Tuesday."
     ],
@@ -446,6 +494,7 @@
     ]
   },
   {
+    "key": "049",
     "messages": [
       "The doctor might come next Tuesday or Friday next week."
     ],
@@ -455,6 +504,7 @@
     ]
   },
   {
+    "key": "050",
     "messages": [
       "Next Tues or next Wed?"
     ],
@@ -464,6 +514,7 @@
     ]
   },
   {
+    "key": "051",
     "messages": [
       "Tuesday of next week, maybe."
     ],
@@ -472,6 +523,7 @@
     ]
   },
   {
+    "key": "052",
     "messages": [
       "Don't check next Tuesday or next Thursday yet."
     ],
@@ -481,6 +533,7 @@
     ]
   },
   {
+    "key": "053",
     "messages": [
       "December 8 was only an example, try December 9."
     ],
@@ -490,6 +543,7 @@
     ]
   },
   {
+    "key": "054",
     "messages": [
       "Replace December 8 with December 10."
     ],
@@ -499,6 +553,7 @@
     ]
   },
   {
+    "key": "055",
     "messages": [
       "Check tomorrow or next Tuesday."
     ],
@@ -508,36 +563,42 @@
     ]
   },
   {
+    "key": "056",
     "messages": [
       "I'll check with Monday Jones and get back to you."
     ],
     "expected": []
   },
   {
+    "key": "057",
     "messages": [
       "Room 12, doctor 8, no date selected."
     ],
     "expected": []
   },
   {
+    "key": "058",
     "messages": [
       "We don't have a date. Ward 7 is ready."
     ],
     "expected": []
   },
   {
+    "key": "059",
     "messages": [
       "Never mind, cancel the check."
     ],
     "expected": []
   },
   {
+    "key": "060",
     "messages": [
       "Doctor 507f1f77bcf86cd799439011 has no schedule yet."
     ],
     "expected": []
   },
   {
+    "key": "061",
     "messages": [
       "Check December 0 or February 30."
     ],
@@ -547,6 +608,7 @@
     ]
   },
   {
+    "key": "062",
     "messages": [
       "Check this Tuesday and next Tuesday."
     ],

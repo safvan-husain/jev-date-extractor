@@ -1,137 +1,160 @@
 [
   {
+    "key": "001",
     "messages": [
       "Please call Dr. April May about patient June Summers."
     ],
     "expected": []
   },
   {
+    "key": "002",
     "messages": [
       "Monday Jones referred Wednesday Adams to Dr. Friday."
     ],
     "expected": []
   },
   {
+    "key": "003",
     "messages": [
       "The patient may need to march down the hallway for the walking assessment."
     ],
     "expected": []
   },
   {
+    "key": "004",
     "messages": [
       "May I book a review?"
     ],
     "expected": []
   },
   {
+    "key": "005",
     "messages": [
       "The patient is using the Today Health app."
     ],
     "expected": []
   },
   {
+    "key": "006",
     "messages": [
       "The clinic uses Monday.com to track referrals."
     ],
     "expected": []
   },
   {
+    "key": "007",
     "messages": [
       "The medicine label says May & Baker."
     ],
     "expected": []
   },
   {
+    "key": "008",
     "messages": [
       "Call me at 04:12 or 10:30. I haven't chosen a day."
     ],
     "expected": []
   },
   {
+    "key": "009",
     "messages": [
       "BP 120/80, pulse 72, temperature 37.2."
     ],
     "expected": []
   },
   {
+    "key": "010",
     "messages": [
       "Pain is 7/10; take 1/2 tablet with food."
     ],
     "expected": []
   },
   {
+    "key": "011",
     "messages": [
       "The room number is 12/08 and the access code is 20261208."
     ],
     "expected": []
   },
   {
+    "key": "012",
     "messages": [
       "Patient ID 2026-12-08 is printed under the barcode."
     ],
     "expected": []
   },
   {
+    "key": "013",
     "messages": [
       "Use file version 12.08.2026 and build 2026-12-09."
     ],
     "expected": []
   },
   {
+    "key": "014",
     "messages": [
       "The software version is 12.8.26 and the ward is 08."
     ],
     "expected": []
   },
   {
+    "key": "015",
     "messages": [
       "Please record ICD-10 code Z00.00 and claim reference 12-08."
     ],
     "expected": []
   },
   {
+    "key": "016",
     "messages": [
       "The article is on page 12, lines 8–10, in volume 2026."
     ],
     "expected": []
   },
   {
+    "key": "017",
     "messages": [
       "The quote is 12,080.00 and invoice number is 08/12."
     ],
     "expected": []
   },
   {
+    "key": "018",
     "messages": [
       "It takes 8 to 12 minutes. Tell me when you can."
     ],
     "expected": []
   },
   {
+    "key": "019",
     "messages": [
       "The child is 8 years and 12 months old."
     ],
     "expected": []
   },
   {
+    "key": "020",
     "messages": [
       "The next patient is in room 12. She can wait a week if needed."
     ],
     "expected": []
   },
   {
+    "key": "021",
     "messages": [
       "Use the next available slot after the doctor confirms."
     ],
     "expected": []
   },
   {
+    "key": "022",
     "messages": [
       "The next item is Tuesday Jones's referral. Who owns it?"
     ],
     "expected": []
   },
   {
+    "key": "023",
     "messages": [
       "Can the doctor come?",
       "What date should I check?",
@@ -140,6 +163,7 @@
     "expected": []
   },
   {
+    "key": "024",
     "messages": [
       "Case number 08-12-2026",
       "Is that the appointment date?",
@@ -148,6 +172,7 @@
     "expected": []
   },
   {
+    "key": "025",
     "messages": [
       "Dr. April May is available next Tuesday at 08:12."
     ],
@@ -156,6 +181,7 @@
     ]
   },
   {
+    "key": "026",
     "messages": [
       "Patient ID 2026-12-08. The appointment is December 10, 2026."
     ],
@@ -164,6 +190,7 @@
     ]
   },
   {
+    "key": "027",
     "messages": [
       "Pain 7/10. Follow up December 8, 2026."
     ],
@@ -172,6 +199,7 @@
     ]
   },
   {
+    "key": "028",
     "messages": [
       "Monday Jones can come this Tuesday at 4:12."
     ],
@@ -180,6 +208,7 @@
     ]
   },
   {
+    "key": "029",
     "messages": [
       "The appointment is 2026-12-08. The room is 12/10."
     ],
@@ -188,6 +217,7 @@
     ]
   },
   {
+    "key": "030",
     "messages": [
       "Appointment on December 10 or 11, 2026. Call at 10:30."
     ],
@@ -197,6 +227,7 @@
     ]
   },
   {
+    "key": "031",
     "messages": [
       "Book February 30, 2027 or December 8, 2026."
     ],
@@ -206,6 +237,7 @@
     ]
   },
   {
+    "key": "032",
     "messages": [
       "The ID is 12/08.",
       "The appointment is tomorrow."
