@@ -1,0 +1,558 @@
+[
+  {
+    "messages": [
+      "Tuesday"
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  },
+  {
+    "messages": [
+      "next Tuesday"
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Check next Tuesday."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "what about next tuesday?"
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "this Tuesday"
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  },
+  {
+    "messages": [
+      "last Tuesday"
+    ],
+    "expected": [
+      "2026-11-24"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor coming next Monday?"
+    ],
+    "expected": [
+      "2026-12-07"
+    ]
+  },
+  {
+    "messages": [
+      "Check Fri"
+    ],
+    "expected": [
+      "2026-12-04"
+    ]
+  },
+  {
+    "messages": [
+      "Can you check next Wed for the doctor?"
+    ],
+    "expected": [
+      "2026-12-09"
+    ]
+  },
+  {
+    "messages": [
+      "What about the Tuesday of next week?"
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "The doctor is coming on Tuesday next week"
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Check next Tues please."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Check tomorrow"
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  },
+  {
+    "messages": [
+      "Check the day after tomorrow"
+    ],
+    "expected": [
+      "2026-12-02"
+    ]
+  },
+  {
+    "messages": [
+      "Check today"
+    ],
+    "expected": [
+      "2026-11-30"
+    ]
+  },
+  {
+    "messages": [
+      "Was the doctor in yesterday?"
+    ],
+    "expected": [
+      "2026-11-29"
+    ]
+  },
+  {
+    "messages": [
+      "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
+      "The doctor is scheduled for 1 day in that period.",
+      "what about next tuesday?"
+    ],
+    "expected": [
+      "2026-12-07",
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
+      "The doctor is scheduled for 1 day in that period.",
+      "What about Tuesday next week?"
+    ],
+    "expected": [
+      "2026-12-07",
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
+      "The doctor is scheduled for 1 day in that period.",
+      "This Tuesday instead."
+    ],
+    "expected": [
+      "2026-12-01",
+      "2026-12-07"
+    ]
+  },
+  {
+    "messages": [
+      "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
+      "The doctor is scheduled for 1 day in that period.",
+      "Actually, check next Tuesday instead of next Monday."
+    ],
+    "expected": [
+      "2026-12-07",
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
+      "The doctor is scheduled for 1 day in that period.",
+      "Also check next Tuesday."
+    ],
+    "expected": [
+      "2026-12-07",
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "hey for next monday for doctor:\n507f1f77bcf86cd799439011",
+      "The doctor is scheduled for 1 day in that period.",
+      "What about Friday?"
+    ],
+    "expected": [
+      "2026-12-04",
+      "2026-12-07"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor in next Tuesday?",
+      "Could you share the doctor's ID?",
+      "Doctor: 507f1f77bcf86cd799439011"
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor in?",
+      "Could you share the dates or date range to check?",
+      "Next Tuesday."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor in?",
+      "Should I check next Tuesday?",
+      "Yes, please."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor in?",
+      "Should I check next Tuesday?",
+      "No, check next Wednesday."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-09"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor in?",
+      "Should I check next Tuesday?",
+      "No."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Check December 8, 2026."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Check 8 December"
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Check December 8 and 10, 2026."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "Check next Tuesday and next Thursday."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "Check December 8 through December 10 inclusive."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "Check next week"
+    ],
+    "expected": [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ]
+  },
+  {
+    "messages": [
+      "Check next month"
+    ],
+    "expected": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor coming?"
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Doctor: 507f1f77bcf86cd799439011"
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Is the doctor coming sometime soon?"
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Thanks, I'll tell you when to check."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Check when the doctor is free."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Don't check Tuesday. I'll send the date later."
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  },
+  {
+    "messages": [
+      "I haven't chosen a date. Tuesday was just an example."
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  },
+  {
+    "messages": [
+      "Tuesday was the day we spoke. When is the doctor coming?"
+    ],
+    "expected": [
+      "2026-11-24"
+    ]
+  },
+  {
+    "messages": [
+      "I might choose Tuesday or Wednesday, but don't check yet."
+    ],
+    "expected": [
+      "2026-12-01",
+      "2026-12-02"
+    ]
+  },
+  {
+    "messages": [
+      "Check December 32."
+    ],
+    "expected": [
+      "invalid-32-12-2026"
+    ]
+  },
+  {
+    "messages": [
+      "Is the doctor in?",
+      "Should I check next Tuesday?",
+      "I'll ask the patient first."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Patient is named Tuesday Jones. When is the doctor in?"
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "No Tuesday. Next Wednesday works."
+    ],
+    "expected": [
+      "2026-12-01",
+      "2026-12-09"
+    ]
+  },
+  {
+    "messages": [
+      "I meant next Thursday, not next Tuesday."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "The doctor might come next Tuesday or Friday next week."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-11"
+    ]
+  },
+  {
+    "messages": [
+      "Next Tues or next Wed?"
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-09"
+    ]
+  },
+  {
+    "messages": [
+      "Tuesday of next week, maybe."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Don't check next Tuesday or next Thursday yet."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "December 8 was only an example, try December 9."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-09"
+    ]
+  },
+  {
+    "messages": [
+      "Replace December 8 with December 10."
+    ],
+    "expected": [
+      "2026-12-08",
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "Check tomorrow or next Tuesday."
+    ],
+    "expected": [
+      "2026-12-01",
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "I'll check with Monday Jones and get back to you."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Room 12, doctor 8, no date selected."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "We don't have a date. Ward 7 is ready."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Never mind, cancel the check."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Doctor 507f1f77bcf86cd799439011 has no schedule yet."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Check December 0 or February 30."
+    ],
+    "expected": [
+      "invalid-00-12-2026",
+      "invalid-30-02-2026"
+    ]
+  },
+  {
+    "messages": [
+      "Check this Tuesday and next Tuesday."
+    ],
+    "expected": [
+      "2026-12-01",
+      "2026-12-08"
+    ]
+  }
+]

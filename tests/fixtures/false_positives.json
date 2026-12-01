@@ -1,0 +1,217 @@
+[
+  {
+    "messages": [
+      "Please call Dr. April May about patient June Summers."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Monday Jones referred Wednesday Adams to Dr. Friday."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The patient may need to march down the hallway for the walking assessment."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "May I book a review?"
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The patient is using the Today Health app."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The clinic uses Monday.com to track referrals."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The medicine label says May & Baker."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Call me at 04:12 or 10:30. I haven't chosen a day."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "BP 120/80, pulse 72, temperature 37.2."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Pain is 7/10; take 1/2 tablet with food."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The room number is 12/08 and the access code is 20261208."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Patient ID 2026-12-08 is printed under the barcode."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Use file version 12.08.2026 and build 2026-12-09."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The software version is 12.8.26 and the ward is 08."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Please record ICD-10 code Z00.00 and claim reference 12-08."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The article is on page 12, lines 8–10, in volume 2026."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The quote is 12,080.00 and invoice number is 08/12."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "It takes 8 to 12 minutes. Tell me when you can."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The child is 8 years and 12 months old."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The next patient is in room 12. She can wait a week if needed."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Use the next available slot after the doctor confirms."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "The next item is Tuesday Jones's referral. Who owns it?"
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Can the doctor come?",
+      "What date should I check?",
+      "I can ask."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Case number 08-12-2026",
+      "Is that the appointment date?",
+      "No, just the case number."
+    ],
+    "expected": []
+  },
+  {
+    "messages": [
+      "Dr. April May is available next Tuesday at 08:12."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Patient ID 2026-12-08. The appointment is December 10, 2026."
+    ],
+    "expected": [
+      "2026-12-10"
+    ]
+  },
+  {
+    "messages": [
+      "Pain 7/10. Follow up December 8, 2026."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Monday Jones can come this Tuesday at 4:12."
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  },
+  {
+    "messages": [
+      "The appointment is 2026-12-08. The room is 12/10."
+    ],
+    "expected": [
+      "2026-12-08"
+    ]
+  },
+  {
+    "messages": [
+      "Appointment on December 10 or 11, 2026. Call at 10:30."
+    ],
+    "expected": [
+      "2026-12-10",
+      "2026-12-11"
+    ]
+  },
+  {
+    "messages": [
+      "Book February 30, 2027 or December 8, 2026."
+    ],
+    "expected": [
+      "2026-12-08",
+      "invalid-30-02-2027"
+    ]
+  },
+  {
+    "messages": [
+      "The ID is 12/08.",
+      "The appointment is tomorrow."
+    ],
+    "expected": [
+      "2026-12-01"
+    ]
+  }
+]
