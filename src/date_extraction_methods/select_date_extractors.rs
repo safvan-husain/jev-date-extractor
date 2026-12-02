@@ -1,26 +1,30 @@
 use serde_json::{Value, json};
-use typesafe_sdk::{
-    define_questions, NoulCriteria, Question, SystemOneRequest, TypeSafeClient,
-};
+use typesafe_sdk::{Answer, NoulCriteria, Question, SystemOneRequest, TypeSafeClient, define_questions};
 
 pub(crate) async fn select_date_extractors(client: &TypeSafeClient, state: impl Into<Value>) {
     match client.system_one(build_request(state)).await {
         Ok(result) => {
-            if result
-                .noul(QuestionKey::contains_date_reference.as_str())
-                .unwrap()
-                .is_true(0.5)
-            {}
-            if result
-                .noul(QuestionKey::contains_full_absolute_numeric_date.as_str())
-                .unwrap()
-                .is_true(0.5)
-            {}
+            let QuestionAnswers {
+                contains_date_reference,
+                contains_full_absolute_numeric_date,
+                contains_full_absolute_natural_language_date: _,
+                contains_named_month_and_numeric_day: _,
+                place: _,
+            } = read_answers(&result);
+
+            if let (
+                Some(Answer::Noul { noul: date_reference }),
+                Some(Answer::Noul { noul: numeric_date }),
+            ) = (contains_date_reference, contains_full_absolute_numeric_date)
+                && *date_reference > 0.5
+                && *numeric_date > 0.5
+            {
+                // Select the numeric date extractor here.
+            }
         }
         Err(_) => {}
     }
 }
-
 
 define_questions! {
     contains_date_reference: Question::Noul {
