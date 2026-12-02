@@ -6,5 +6,4 @@ include = ["/src/**", "/README.md"]
 
 [dependencies]
 serde_json = "1"
-time = "0.3.55"
-typesafe-sdk = { git = "https://github.com/safvan-husain/typesafe-sdk-rs.git" }
+typesafe-sdk = { path = "../typesafe-sdk-rs" }

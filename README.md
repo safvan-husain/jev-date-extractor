@@ -1,5 +1,4 @@
 # Jev date extractor
 
-Rust library for extracting and resolving date mentions in a conversation against a reference date.
-
-The source repository keeps live tests and run comparison tools in a separate `tools/` crate.
+Rust scaffold for date extraction. The async `extract_dates` function accepts a
+TypeSafe client and a JSON state value and returns `()`.
