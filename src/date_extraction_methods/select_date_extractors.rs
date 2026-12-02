@@ -3,6 +3,8 @@ use typesafe_sdk::{TypeSafeClient, define_questions};
 
 use crate::SelectDateExtractorsError;
 
+const DATE_CONTEXT_INSTRUCTION: &str = "Consider the entire provided state, regardless of how it is structured. Count a reference only if it appears as a standalone date reference or is used as a date in context. The state may contain multiple date references, and parts of one date may appear in separate turns, including answers to clarification questions. Combine components only when the context clearly links them to the same date. Keep distinct dates separate and leave missing components unspecified. Answer yes if any single date reference meets this question's criteria, even when other references do not. Answer no only when none meet the criteria.";
+
 pub(crate) async fn select_date_extractors(
     client: &TypeSafeClient,
     state: impl Into<Value>,
@@ -10,8 +12,12 @@ pub(crate) async fn select_date_extractors(
     let QuestionAnswers {
         contains_date_reference,
         contains_full_absolute_numeric_date,
+        contains_numeric_day_and_month: _,
+        contains_numeric_month_and_year: _,
         contains_full_absolute_natural_language_date: _,
         contains_named_month_and_numeric_day: _,
+        contains_named_month_and_written_ordinal_day: _,
+        contains_named_month_and_year: _,
         place: _,
     } = run_questions(client, state)
         .await
@@ -22,7 +28,7 @@ pub(crate) async fn select_date_extractors(
 
 define_questions! {
     contains_date_reference: noul {
-        instructions: "Does the message contain any reference to a calendar date, day, or date-related time period?",
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain any reference to a calendar date, day, or date-related time period?"),
         criteria: {
             yes: "Either it's a standalone date-related reference, or it is in a context where mentioning date-related is appropriate",
             no: "Even if it looks like a date or date-related reference, it is in a context where it points to something else, like a number, registration ID, etc.",
@@ -30,21 +36,53 @@ define_questions! {
         handle: |answer| -> bool { answer.is_true(0.5) },
     },
     contains_full_absolute_numeric_date: noul {
-        instructions: "Does the message contain an explicitly specified numeric calendar date with day, month, and year?",
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain an explicitly specified numeric calendar date with day, month, and year?"),
         criteria: {
             yes: "12/11/2026, 12-11-26, 2026-11-12, 12112026, 121126, ect.. and either it's a standalone date-related reference or it is in a context where mentioning date-related is appropriate",
             no: "Tomorrow, Monday, December 15, the 15th, every Monday ect.. and even if it a numeric calendar reference but in context where it points to something else, like a number, registration ID, etc.",
         },
     },
-    contains_full_absolute_natural_language_date: noul {
-        instructions: "Does the message contain a calendar date expressed using a month name, with an explicitly specified day and year?",
+    contains_numeric_day_and_month: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a numeric calendar date with a day and month, but no year?"),
         criteria: {
-            yes: "15 December 2026, December 15th 2026, 15th of Dec 2026",
-            no: "15/12/2026, December 15, next Monday, every December 15",
+            yes: "12/11, 12-11, 12.11, or 1211 when used as a calendar date",
+            no: "12/11/2026 because it includes a year; tomorrow, November 12 because the month is named; or numbers used for something else, such as an ID",
+        },
+    },
+    contains_numeric_month_and_year: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a numeric calendar date with a month and year, but no day?"),
+        criteria: {
+            yes: "11/2026, 11-2026, 11/26, or 112026 when used as a calendar month and year",
+            no: "12/11/2026 because it includes a day; November 2026 because the month is named; or numbers used for something else, such as an ID",
+        },
+    },
+    contains_full_absolute_natural_language_date: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a specific calendar date in natural language, including a named month, day, and year?"),
+        criteria: {
+            yes: "15 December 2026, December 15th, 2026, or the 15th of Dec 2026",
+            no: "15/12/2026 because it is numeric; December 15 because no year is given; December 2026 because no day is given; or a month word used as part of a name, such as 'Jonathan December'",
         },
     },
     contains_named_month_and_numeric_day: noul {
-        instructions: "Does the message specify a calendar date with a day and month but without an explicit year?",
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a specific calendar date in natural language with a named month and numeric day, but no year?"),
+        criteria: {
+            yes: "December 15, Dec 15th, 15 December, or the 15th of Dec",
+            no: "December 15, 2026 because a year is given; December 2026 because no day is given; 15/12 because the date is numeric; or a month word used as part of a name, such as 'Jonathan December'",
+        },
+    },
+    contains_named_month_and_written_ordinal_day: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a specific calendar date in natural language with the day ordinal written out in words and a named month?"),
+        criteria: {
+            yes: "the fifteenth of December, December fifteenth, or the fifteenth of December 2026",
+            no: "15th of December because the day is written numerically; December 2026 because no day is given; or a month word used as part of a name, such as 'Jonathan December'",
+        },
+    },
+    contains_named_month_and_year: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a calendar month and year in natural language, without specifying a day?"),
+        criteria: {
+            yes: "December 2026, Dec 2026, or November of 2026",
+            no: "December 15, 2026 because a day is also specified; December 15 because no year is given; 12/2026 because the date is numeric; or a month word used as part of a name, such as 'Jonathan December'",
+        },
     },
     place: noul {
         instructions: "",
