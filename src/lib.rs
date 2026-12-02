@@ -1,29 +1,50 @@
 mod datetime;
 mod date_extraction_methods;
 
-use crate::datetime::DateTime;
-use serde_json::{json, Value};
-use typesafe_sdk::{NoulCriteria, Question, SystemOneRequest, TypeSafeClient};
+use std::{error::Error, fmt};
+
 use crate::date_extraction_methods::run as select_date_extractors;
+use crate::datetime::DateTime;
+use serde_json::Value;
+use typesafe_sdk::{RunQuestionsError, TypeSafeClient, define_questions};
 
-pub async fn extract_dates(client: &TypeSafeClient, state: impl Into<Value>, base_date: DateTime) {
-    let state = state.into();
-    let s = select_date_extractors(client, state.clone()).await;
-    let questions = [(
-        "is_it",
-        Question::Noul {
-            instructions: json!("this something I found"),
-            criteria: Some(NoulCriteria { yes: Some(json!("")), no: Some(json!("")) }),
-        },
-    )];
-    let request = SystemOneRequest::new(state, questions);
+/// The request or answer lookup failed while selecting date extractors.
+#[derive(Debug)]
+pub struct SelectDateExtractorsError(pub RunQuestionsError);
 
-
-    match client.system_one(request).await {
-        Ok(result) => {
-
+impl fmt::Display for SelectDateExtractorsError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match &self.0 {
+            RunQuestionsError::AnswerLookup(error) => {
+                write!(f, "TypeSafe date extractor answer lookup failed: {error}")
+            }
+            RunQuestionsError::Request(error) => {
+                write!(f, "TypeSafe date extractor request failed: {error}")
+            }
         }
-        Err(_) => {}
+    }
+}
+
+impl Error for SelectDateExtractorsError {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        Some(&self.0)
+    }
+}
+
+pub async fn extract_dates(
+    client: &TypeSafeClient,
+    state: impl Into<Value>,
+    base_date: DateTime,
+) -> Result<(), SelectDateExtractorsError> {
+    let state = state.into();
+    select_date_extractors(client, state.clone()).await?;
+    let _ = run_questions(client, state).await;
+    Ok(())
+}
+
+define_questions! {
+    is_it: noul {
+        instructions: "this something I found",
     }
 }
 
