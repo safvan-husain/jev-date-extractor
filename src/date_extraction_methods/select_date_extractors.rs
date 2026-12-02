@@ -3,6 +3,9 @@ use typesafe_sdk::{TypeSafeClient, define_questions};
 
 use crate::SelectDateExtractorsError;
 
+#[cfg(test)]
+use serde_json::json;
+
 const DATE_CONTEXT_INSTRUCTION: &str = "Consider the entire provided state, regardless of how it is structured. Count a reference only if it appears as a standalone date reference or is used as a date in context. The state may contain multiple date references, and parts of one date may appear in separate turns, including answers to clarification questions. Combine components only when the context clearly links them to the same date. Keep distinct dates separate and leave missing components unspecified. Answer yes if any single date reference meets this question's criteria, even when other references do not. Answer no only when none meet the criteria.";
 
 pub(crate) async fn select_date_extractors(
@@ -18,6 +21,9 @@ pub(crate) async fn select_date_extractors(
         contains_named_month_and_numeric_day: _,
         contains_named_month_and_written_ordinal_day: _,
         contains_named_month_and_year: _,
+        contains_month_only: _,
+        contains_year_only: _,
+        contains_day_of_month_only: _,
         place: _,
     } = run_questions(client, state)
         .await
@@ -84,7 +90,46 @@ define_questions! {
             no: "December 15, 2026 because a day is also specified; December 15 because no year is given; 12/2026 because the date is numeric; or a month word used as part of a name, such as 'Jonathan December'",
         },
     },
+    contains_month_only: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain an explicit calendar month with no linked day or year?"),
+        criteria: {
+            yes: "December, in Dec, or '12' in answer to 'Which month?'",
+            no: "December 15 or December 2026 because another component is linked; Jonathan December because it is a name; or last month because no month is explicitly given",
+        },
+    },
+    contains_year_only: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain an explicit calendar year with no linked month or day?"),
+        criteria: {
+            yes: "2026 as a standalone year, in 2026, or the year twenty twenty-six",
+            no: "December 2026 because a month is linked; ticket number 2026 because it is an ID; or next year because no year is explicitly given",
+        },
+    },
+    contains_day_of_month_only: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain an explicit day of the month with no linked month or year?"),
+        criteria: {
+            yes: "the 15th, on the fifteenth, or '15' in answer to 'Which day of the month?'",
+            no: "December 15 because a month is linked; 15 days because it is a duration; or Monday because it is a weekday",
+        },
+    },
     place: noul {
         instructions: "",
+    },
+}
+
+typesafe_sdk::live_typesafe_cases! {
+    numeric_appointment_date {
+        state: json!({ "message": "Book me for 12/11/2026." }),
+        expect: {
+            QuestionKey::contains_date_reference => > 0.85,
+            QuestionKey::contains_full_absolute_numeric_date => > 0.80,
+            QuestionKey::contains_numeric_day_and_month => < 0.20,
+        },
+    },
+    registration_id {
+        state: json!({ "message": "My registration ID is 12112026." }),
+        expect: {
+            QuestionKey::contains_date_reference => < 0.20,
+            QuestionKey::contains_full_absolute_numeric_date => < 0.15,
+        },
     },
 }
