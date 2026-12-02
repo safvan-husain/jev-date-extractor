@@ -1,5 +1,5 @@
 use serde_json::{Value, json};
-use typesafe_sdk::{Answer, NoulCriteria, Question, SystemOneRequest, TypeSafeClient, define_questions};
+use typesafe_sdk::{NoulCriteria, SystemOneRequest, TypeSafeClient, define_questions};
 
 pub(crate) async fn select_date_extractors(client: &TypeSafeClient, state: impl Into<Value>) {
     match client.system_one(build_request(state)).await {
@@ -12,12 +12,9 @@ pub(crate) async fn select_date_extractors(client: &TypeSafeClient, state: impl 
                 place: _,
             } = read_answers(&result);
 
-            if let (
-                Some(Answer::Noul { noul: date_reference }),
-                Some(Answer::Noul { noul: numeric_date }),
-            ) = (contains_date_reference, contains_full_absolute_numeric_date)
-                && *date_reference > 0.5
-                && *numeric_date > 0.5
+            if let (Ok(true), Ok(numeric_date)) =
+                (contains_date_reference, contains_full_absolute_numeric_date)
+                && numeric_date.is_true(0.5)
             {
                 // Select the numeric date extractor here.
             }
@@ -27,7 +24,7 @@ pub(crate) async fn select_date_extractors(client: &TypeSafeClient, state: impl 
 }
 
 define_questions! {
-    contains_date_reference: Question::Noul {
+    contains_date_reference: noul {
         instructions: json!(
             "Does the message contain any reference to a calendar date, day, or date-related time period?"
         ),
@@ -39,8 +36,9 @@ define_questions! {
                 "Even if it looks like a date or date-related reference, it is in a context where it points to something else, like a number, registration ID, etc."
             )),
         }),
+        handle: |answer| -> bool { answer.is_true(0.5) },
     },
-    contains_full_absolute_numeric_date: Question::Noul {
+    contains_full_absolute_numeric_date: noul {
         instructions: json!(
             "Does the message contain an explicitly specified numeric calendar date with day, month, and year?"
         ),
@@ -53,7 +51,7 @@ define_questions! {
             )),
         }),
     },
-    contains_full_absolute_natural_language_date: Question::Noul {
+    contains_full_absolute_natural_language_date: noul {
         instructions: json!(
             "Does the message contain a calendar date expressed using a month name, with an explicitly specified day and year?"
         ),
@@ -66,7 +64,7 @@ define_questions! {
             )),
         }),
     },
-    contains_named_month_and_numeric_day: Question::Noul {
+    contains_named_month_and_numeric_day: noul {
         instructions: json!(
             "Does the message specify a calendar date with a day and month but without an explicit year?"
         ),
@@ -75,7 +73,7 @@ define_questions! {
             no: Some(json!("")),
         }),
     },
-    place: Question::Noul {
+    place: noul {
         instructions: json!(""),
         criteria: Some(NoulCriteria {
             yes: Some(json!("")),
