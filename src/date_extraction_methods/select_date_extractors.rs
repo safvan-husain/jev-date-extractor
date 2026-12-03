@@ -31,6 +31,9 @@ pub(crate) async fn select_date_extractors(
         contains_written_year_only: _,
         contains_numeric_day_of_month_only: _,
         contains_written_ordinal_day_of_month_only: _,
+        contains_fixed_relative_day: _,
+        contains_relative_offset_in_digits: _,
+        contains_relative_offset_from_today_in_words: _,
         // place: _,
     } = run_questions(client, state)
         .await
@@ -166,6 +169,27 @@ define_questions! {
             no: "the 15th because the day is written in digits; the fifteenth of December because a month is linked; or Monday because it is a weekday",
         },
     },
+    contains_fixed_relative_day: noul {
+        instructions: "Does the state contain a fixed expression for a single day relative to today?",
+        criteria: {
+            yes: "today, yesterday, tomorrow, the day before yesterday, or the day after tomorrow",
+            no: "in 2 days or two days ago because they use a quantity; next week because it is a period; or tomorrow in 'a week from tomorrow' because it only anchors another date",
+        },
+    },
+    contains_relative_offset_in_digits: noul {
+        instructions: "Does the state contain a relative date expressed as a number in digits and a unit of time? either anchored around event or without;",
+        criteria: {
+            yes: "in 3 days, 2 weeks ago, 1 month from today, or 3 days after surgery",
+            no: "in three days; within 3 days; or the stay lasted 3 days because it is a duration",
+        },
+    },
+    contains_relative_offset_from_today_in_words: noul {
+        instructions: "Does the state contain a date expressed as an exact offset from today with a quantity written in words?",
+        criteria: {
+            yes: "in three days, two weeks ago, or a month from today",
+            no: "in 3 days because the quantity is written in digits; in a few days because it is approximate; within three days because it gives a window; or a week from tomorrow because it uses a different anchor",
+        },
+    },
     // place: noul {
     //     instructions: "",
     // },
@@ -176,6 +200,72 @@ typesafe_sdk::live_typesafe_cases! {
         QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { confidence >= 0.80 },
         QuestionKey::contains_full_absolute_numeric_date => noul { confidence >= 0.80 },
         QuestionKey::contains_numeric_day_and_month => noul { confidence >= 0.80 },
+    },
+    fixed_relative_day {
+        state: json!({ "message": "Can we meet the day after tomorrow?" }),
+        expect: {
+            QuestionKey::contains_fixed_relative_day => noul { yes > 0.80 },
+            QuestionKey::contains_relative_offset_in_digits => noul { yes < 0.80 },
+            QuestionKey::contains_relative_offset_from_today_in_words => noul { yes < 0.80 },
+        },
+    },
+    relative_offset_from_today_in_digits {
+        state: json!({ "message": "Can we meet in 3 days?" }),
+        expect: {
+            QuestionKey::contains_fixed_relative_day => noul { yes < 0.80 },
+            QuestionKey::contains_relative_offset_in_digits => noul { yes > 0.80 },
+            QuestionKey::contains_relative_offset_from_today_in_words => noul { yes < 0.80 },
+        },
+    },
+    relative_offset_from_event_in_digits {
+        state: json!({ "message": "Can we meet 3 days after surgery?" }),
+        expect: {
+            QuestionKey::contains_relative_offset_in_digits => noul { yes > 0.80 },
+        },
+    },
+    relative_offset_from_today_in_words {
+        state: json!({ "message": "The appointment was two weeks ago." }),
+        expect: {
+            QuestionKey::contains_fixed_relative_day => noul { yes < 0.80 },
+            QuestionKey::contains_relative_offset_in_digits => noul { yes < 0.80 },
+            QuestionKey::contains_relative_offset_from_today_in_words => noul { yes > 0.80 },
+        },
+    },
+    fixed_relative_day_and_digit_offset {
+        state: json!({ "message": "Can we meet tomorrow or in 3 days?" }),
+        expect: {
+            QuestionKey::contains_fixed_relative_day => noul { yes > 0.80 },
+            QuestionKey::contains_relative_offset_in_digits => noul { yes > 0.80 },
+            QuestionKey::contains_relative_offset_from_today_in_words => noul { yes < 0.80 },
+        },
+    },
+    fixed_relative_day_and_written_offset_chat {
+        state: json!({
+            "messages": [
+                { "role": "user", "content": "Can we meet tomorrow?" },
+                { "role": "assistant", "content": "When else could you meet?" },
+                { "role": "user", "content": "I can also meet in two weeks." }
+            ]
+        }),
+        expect: {
+            QuestionKey::contains_fixed_relative_day => noul { yes > 0.80 },
+            QuestionKey::contains_relative_offset_in_digits => noul { yes < 0.80 },
+            QuestionKey::contains_relative_offset_from_today_in_words => noul { yes > 0.80 },
+        },
+    },
+    digit_and_written_offsets_chat {
+        state: json!({
+            "messages": [
+                { "role": "user", "content": "Can we meet in 3 days?" },
+                { "role": "assistant", "content": "When else could you meet?" },
+                { "role": "user", "content": "I can also meet in two weeks." }
+            ]
+        }),
+        expect: {
+            QuestionKey::contains_fixed_relative_day => noul { yes < 0.80 },
+            QuestionKey::contains_relative_offset_in_digits => noul { yes > 0.80 },
+            QuestionKey::contains_relative_offset_from_today_in_words => noul { yes > 0.80 },
+        },
     },
     //positive numeric cases.
     standalone_numeric_date {
