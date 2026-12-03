@@ -6,7 +6,7 @@ use crate::SelectDateExtractorsError;
 #[cfg(test)]
 use serde_json::json;
 
-const DATE_CONTEXT_INSTRUCTION: &str = "Consider the entire provided state, regardless of how it is structured. Count a reference only if it appears as a standalone date reference or is used as a date in context. The state may contain multiple date references, and parts of one date may appear in separate turns, including answers to clarification questions. Combine components only when the context clearly links them to the same date. Keep distinct dates separate and leave missing components unspecified. Answer yes if any single date reference meets this question's criteria, even when other references do not. Answer no only when none meet the criteria.";
+const DATE_CONTEXT_INSTRUCTION: &str = "Treat components in separate turns as one candidate only when they clearly refer to the same date.";
 
 pub(crate) async fn select_date_extractors(
     client: &TypeSafeClient,
@@ -14,6 +14,8 @@ pub(crate) async fn select_date_extractors(
 ) -> Result<(), SelectDateExtractorsError> {
     let QuestionAnswers {
         contains_date_reference,
+        contains_standalone_date_reference: _,
+        contains_date_like_reference_used_for_non_date_purpose: _,
         contains_full_absolute_numeric_date,
         contains_numeric_day_and_month: _,
         contains_numeric_month_and_year: _,
@@ -41,32 +43,42 @@ pub(crate) async fn select_date_extractors(
 
 define_questions! {
     contains_date_reference: noul {
-        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain any reference to a calendar date, day, or date-related time period?"),
-        criteria: {
-            yes: "Either it's a standalone date-related reference, or it is in a context where mentioning date-related is appropriate",
-            no: "Even if it looks like a date or date-related reference, it is in a context where it points to something else, like a number, registration ID, etc.",
-        },
+        instructions: "Does the state mention a calendar date, day, or date-related time period?",
         handle: |answer| -> bool { answer.is_true(0.5) },
     },
-    contains_full_absolute_numeric_date: noul {
-        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain an explicitly specified numeric calendar date with day, month, and year?"),
+    contains_standalone_date_reference: noul {
+        instructions: "Does any message or field value consist solely of a date reference?",
         criteria: {
-            yes: "12/11/2026, 12-11-26, 2026-11-12, 12112026, 121126, ect.. and either it's a standalone date-related reference or it is in a context where mentioning date-related is appropriate",
-            no: "Tomorrow, Monday, December 15, the 15th, every Monday ect.. and even if it a numeric calendar reference but in context where it points to something else, like a number, registration ID, etc.",
+            yes: "A message containing only 'December 15', '12/11/2026', or 'tomorrow'",
+            no: "A message containing 'Book me for December 15', where the reference is part of a sentence",
+        },
+    },
+    contains_date_like_reference_used_for_non_date_purpose: noul {
+        instructions: "Does the state contain any date-like text used to mean something other than a date?",
+        criteria: {
+            yes: "Date-like text used as a doctor ID, registration ID, phone number, invoice number, or part of a person's name such as Jonathan December",
+            no: "The only date-like text refers to dates, or there is no date-like text",
+        },
+    },
+    contains_full_absolute_numeric_date: noul {
+        instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes anything in the state match a numeric date format with day, month, and year?"),
+        criteria: {
+            yes: "12/11/2026, 12-11-26, 2026-11-12, 12112026, or 121126",
+            no: "12/11 because the year is missing; December 15, 2026 because the month is written in words; or tomorrow because it is relative",
         },
     },
     contains_numeric_day_and_month: noul {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a numeric calendar date with a day and month, but no year?"),
         criteria: {
-            yes: "12/11, 12-11, 12.11, or 1211 when used as a calendar date",
-            no: "12/11/2026 because it includes a year; tomorrow, November 12 because the month is named; or numbers used for something else, such as an ID",
+            yes: "12/11, 12-11, 12.11, or 1211",
+            no: "12/11/2026 because it includes a year; tomorrow because it is relative; or November 12 because the month is named",
         },
     },
     contains_numeric_month_and_year: noul {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a calendar date with both month and year written in digits and no linked day?"),
         criteria: {
-            yes: "11/2026, 11-2026, 11/26, or 112026 when used as a calendar month and year",
-            no: "12/11/2026 because it includes a day; November 2026 because the month is named; '11' as the month and 'twenty twenty-six' as the year because the year is written in words; or numbers used as an ID",
+            yes: "11/2026, 11-2026, 11/26, or 112026",
+            no: "12/11/2026 because it includes a day; November 2026 because the month is named; or '11' as the month and 'twenty twenty-six' as the year because the year is written in words",
         },
     },
     contains_numeric_month_and_written_year: noul {
@@ -87,7 +99,7 @@ define_questions! {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a specific calendar date in natural language with a named month and numeric day, but no year?"),
         criteria: {
             yes: "December 15, Dec 15th, 15 December, or the 15th of Dec",
-            no: "December 15, 2026 because a year is given; December 2026 because no day is given; 15/12 because the date is numeric; or a month word used as part of a name, such as 'Jonathan December'",
+            no: "December 15, 2026 because a year is given; December 2026 because no day is given; or 15/12 because the month is written in digits",
         },
     },
     contains_named_month_written_ordinal_day_and_numeric_year: noul {
@@ -129,7 +141,7 @@ define_questions! {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a calendar month written as a name or abbreviation with no linked day or year?"),
         criteria: {
             yes: "December or in Dec",
-            no: "December 15 or December 2026 because another component is linked; '12' in answer to 'Which month?' because the month is written in digits; Jonathan December because it is a name; or last month because no month is explicitly given",
+            no: "December 15 or December 2026 because another component is linked; '12' in answer to 'Which month?' because the month is written in digits; or last month because no month is explicitly given",
         },
     },
     contains_numeric_month_only: noul {
@@ -142,8 +154,8 @@ define_questions! {
     contains_numeric_year_only: noul {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a calendar year written in digits with no linked month or day?"),
         criteria: {
-            yes: "2026 as a standalone year or in 2026",
-            no: "the year twenty twenty-six because the year is written in words; December 2026 because a month is linked; ticket number 2026 because it is an ID; or next year because no year is explicitly given",
+            yes: "2026 or in 2026",
+            no: "the year twenty twenty-six because the year is written in words; December 2026 because a month is linked; or next year because no year is explicitly given",
         },
     },
     contains_written_year_only: noul {
@@ -157,14 +169,14 @@ define_questions! {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a day of the month written in digits, optionally with an ordinal suffix, with no linked month or year?"),
         criteria: {
             yes: "the 15th or '15' in answer to 'Which day of the month?'",
-            no: "on the fifteenth because the day is written in words; December 15 because a month is linked; or 15 days because it is a duration",
+            no: "on the fifteenth because the day is written in words; or December 15 because a month is linked",
         },
     },
     contains_written_ordinal_day_of_month_only: noul {
         instructions: format!("{DATE_CONTEXT_INSTRUCTION}\n\nDoes the state contain a day of the month written as an ordinal word with no linked month or year?"),
         criteria: {
             yes: "on the fifteenth or 'fifteenth' in answer to 'Which day of the month?'",
-            no: "the 15th because the day is written in digits; the fifteenth of December because a month is linked; Monday because it is a weekday; or 'the fifteenth patient' because the ordinal is not a calendar day",
+            no: "the 15th because the day is written in digits; the fifteenth of December because a month is linked; or Monday because it is a weekday",
         },
     },
     // place: noul {
@@ -175,14 +187,25 @@ define_questions! {
 typesafe_sdk::live_typesafe_cases! {
     expect: {
         QuestionKey::contains_date_reference => noul { confidence >= 0.80 },
+        QuestionKey::contains_standalone_date_reference => noul { confidence >= 0.80 },
+        QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { confidence >= 0.80 },
         QuestionKey::contains_full_absolute_numeric_date => noul { confidence >= 0.80 },
         QuestionKey::contains_numeric_day_and_month => noul { confidence >= 0.80 },
     },
     //positive numeric cases.
+    standalone_numeric_date {
+        state: json!({ "message": "12/11/2026" }),
+        expect: {
+            QuestionKey::contains_standalone_date_reference => noul { yes > 0.80 },
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { no > 0.80 },
+        },
+    },
     numeric_appointment_date {
         state: json!({ "message": "Book me for 12/11/2026." }),
         expect: {
             QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_standalone_date_reference => noul { no > 0.80 },
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { no > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
@@ -210,28 +233,29 @@ typesafe_sdk::live_typesafe_cases! {
             QuestionKey::contains_numeric_day_and_month => noul { yes > 0.80 },
         },
     },
-    //false numeric cases.
+    // Date-shaped values used for something other than a date.
     registration_id {
         state: json!({ "message": "My registration ID is 12112026." }),
         expect: {
             QuestionKey::contains_date_reference => noul { no > 0.80 },
-            QuestionKey::contains_full_absolute_numeric_date => noul { no > 0.85 },
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
     },
-    // TODO: ask specifically a question to target this type of cases, 
-    // without mixing prompts. then on drill down pass that variable and when if it is true for those (ambiguous) have additional question to address those.
     phone_number {
         state: json!({ "message": "Call me at 12112026." }),
         expect: {
             QuestionKey::contains_date_reference => noul { no > 0.65 },
-            QuestionKey::contains_full_absolute_numeric_date => noul { yes < 0.40, no > 0.60 },
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
     },
     invoice_number {
         state: json!({ "message": "The invoice number is 12-11-2026." }),
         expect: {
             QuestionKey::contains_date_reference => noul { no > 0.75 },
-            QuestionKey::contains_full_absolute_numeric_date => noul { no > 0.85 },
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
     },
     //mixed numeric cases that should return positive.
@@ -239,6 +263,7 @@ typesafe_sdk::live_typesafe_cases! {
         state: json!({ "message": "Book me for 12/11/2026; my registration ID is 12112026." }),
         expect: {
             QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
