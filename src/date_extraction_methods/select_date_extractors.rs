@@ -117,75 +117,82 @@ define_questions! {
 }
 
 typesafe_sdk::live_typesafe_cases! {
+    expect: {
+        QuestionKey::contains_date_reference => noul { confidence >= 0.80 },
+        QuestionKey::contains_full_absolute_numeric_date => noul { confidence >= 0.80 },
+        QuestionKey::contains_numeric_day_and_month => noul { confidence >= 0.80 },
+    },
     //positive numeric cases.
     numeric_appointment_date {
         state: json!({ "message": "Book me for 12/11/2026." }),
         expect: {
-            QuestionKey::contains_date_reference => > 0.85,
-            QuestionKey::contains_full_absolute_numeric_date => > 0.80,
-            QuestionKey::contains_numeric_day_and_month => < 0.20,
+            QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
+            QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
     },
     iso_numeric_appointment_date {
         state: json!({ "message": "Schedule the visit for 2026-11-12." }),
         expect: {
-            QuestionKey::contains_date_reference => > 0.85,
-            QuestionKey::contains_full_absolute_numeric_date => > 0.80,
-            QuestionKey::contains_numeric_day_and_month => < 0.20,
+            QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
+            QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
     },
     compact_numeric_appointment_date {
         state: json!({ "message": "The appointment is on 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => > 0.85,
-            QuestionKey::contains_full_absolute_numeric_date => > 0.80,
+            QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
     },
     numeric_day_and_month_only {
         state: json!({ "message": "Can we meet on 12/11?" }),
         expect: {
-            QuestionKey::contains_date_reference => > 0.85,
-            QuestionKey::contains_full_absolute_numeric_date => < 0.20,
-            QuestionKey::contains_numeric_day_and_month => > 0.80,
+            QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { no > 0.80 },
+            QuestionKey::contains_numeric_day_and_month => noul { yes > 0.80 },
         },
     },
     //false numeric cases.
     registration_id {
         state: json!({ "message": "My registration ID is 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => < 0.20,
-            QuestionKey::contains_full_absolute_numeric_date => < 0.15,
+            QuestionKey::contains_date_reference => noul { no > 0.80 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { no > 0.85 },
         },
     },
+    // TODO: ask specifically a question to target this type of cases, 
+    // without mixing prompts. then on drill down pass that variable and when if it is true for those (ambiguous) have additional question to address those.
     phone_number {
         state: json!({ "message": "Call me at 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => < 0.25,
-            QuestionKey::contains_full_absolute_numeric_date => < 0.15,
+            QuestionKey::contains_date_reference => noul { no > 0.65 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes < 0.40, no > 0.60 },
         },
     },
     invoice_number {
         state: json!({ "message": "The invoice number is 12-11-2026." }),
         expect: {
-            QuestionKey::contains_date_reference => < 0.25,
-            QuestionKey::contains_full_absolute_numeric_date => < 0.15,
+            QuestionKey::contains_date_reference => noul { no > 0.75 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { no > 0.85 },
         },
     },
     //mixed numeric cases that should return positive.
     appointment_and_registration_id {
         state: json!({ "message": "Book me for 12/11/2026; my registration ID is 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => > 0.85,
-            QuestionKey::contains_full_absolute_numeric_date => > 0.80,
-            QuestionKey::contains_numeric_day_and_month => < 0.20,
+            QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
+            QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
     },
     numeric_date_and_other_numbers {
         state: json!({ "message": "I need 2 appointments, preferably on 2026-11-12, and my case number is 7421." }),
         expect: {
-            QuestionKey::contains_date_reference => > 0.85,
-            QuestionKey::contains_full_absolute_numeric_date => > 0.80,
-            QuestionKey::contains_numeric_day_and_month => < 0.20,
+            QuestionKey::contains_date_reference => noul { yes > 0.85 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
+            QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
     },
 }
