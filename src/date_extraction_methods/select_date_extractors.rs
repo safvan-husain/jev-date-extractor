@@ -13,8 +13,6 @@ pub(crate) async fn select_date_extractors(
     state: impl Into<Value>,
 ) -> Result<(), SelectDateExtractorsError> {
     let QuestionAnswers {
-        contains_date_reference,
-        contains_standalone_date_reference: _,
         contains_date_like_reference_used_for_non_date_purpose: _,
         contains_full_absolute_numeric_date,
         contains_numeric_day_and_month: _,
@@ -42,17 +40,6 @@ pub(crate) async fn select_date_extractors(
 }
 
 define_questions! {
-    contains_date_reference: noul {
-        instructions: "Does the state mention a calendar date, day, or date-related time period?",
-        handle: |answer| -> bool { answer.is_true(0.5) },
-    },
-    contains_standalone_date_reference: noul {
-        instructions: "Does any message or field value consist solely of a date reference?",
-        criteria: {
-            yes: "A message containing only 'December 15', '12/11/2026', or 'tomorrow'",
-            no: "A message containing 'Book me for December 15', where the reference is part of a sentence",
-        },
-    },
     contains_date_like_reference_used_for_non_date_purpose: noul {
         instructions: "Does the state contain any date-like text used to mean something other than a date?",
         criteria: {
@@ -186,8 +173,6 @@ define_questions! {
 
 typesafe_sdk::live_typesafe_cases! {
     expect: {
-        QuestionKey::contains_date_reference => noul { confidence >= 0.80 },
-        QuestionKey::contains_standalone_date_reference => noul { confidence >= 0.80 },
         QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { confidence >= 0.80 },
         QuestionKey::contains_full_absolute_numeric_date => noul { confidence >= 0.80 },
         QuestionKey::contains_numeric_day_and_month => noul { confidence >= 0.80 },
@@ -196,15 +181,13 @@ typesafe_sdk::live_typesafe_cases! {
     standalone_numeric_date {
         state: json!({ "message": "12/11/2026" }),
         expect: {
-            QuestionKey::contains_standalone_date_reference => noul { yes > 0.80 },
+            QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { no > 0.80 },
         },
     },
     numeric_appointment_date {
         state: json!({ "message": "Book me for 12/11/2026." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { yes > 0.85 },
-            QuestionKey::contains_standalone_date_reference => noul { no > 0.80 },
             QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { no > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
@@ -213,7 +196,6 @@ typesafe_sdk::live_typesafe_cases! {
     iso_numeric_appointment_date {
         state: json!({ "message": "Schedule the visit for 2026-11-12." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { yes > 0.85 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
@@ -221,14 +203,12 @@ typesafe_sdk::live_typesafe_cases! {
     compact_numeric_appointment_date {
         state: json!({ "message": "The appointment is on 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { yes > 0.85 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
     },
     numeric_day_and_month_only {
         state: json!({ "message": "Can we meet on 12/11?" }),
         expect: {
-            QuestionKey::contains_date_reference => noul { yes > 0.85 },
             QuestionKey::contains_full_absolute_numeric_date => noul { no > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { yes > 0.80 },
         },
@@ -237,7 +217,6 @@ typesafe_sdk::live_typesafe_cases! {
     registration_id {
         state: json!({ "message": "My registration ID is 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { no > 0.80 },
             QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
@@ -245,15 +224,24 @@ typesafe_sdk::live_typesafe_cases! {
     phone_number {
         state: json!({ "message": "Call me at 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { no > 0.65 },
             QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
+        },
+    },
+    phone_number_reply {
+        state: json!({
+            "messages": [
+                { "role": "assistant", "content": "where is your phone number" },
+                { "role": "user", "content": "11122006" }
+            ]
+        }),
+        expect: {
+            QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
         },
     },
     invoice_number {
         state: json!({ "message": "The invoice number is 12-11-2026." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { no > 0.75 },
             QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
         },
@@ -262,7 +250,6 @@ typesafe_sdk::live_typesafe_cases! {
     appointment_and_registration_id {
         state: json!({ "message": "Book me for 12/11/2026; my registration ID is 12112026." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { yes > 0.85 },
             QuestionKey::contains_date_like_reference_used_for_non_date_purpose => noul { yes > 0.80 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
@@ -271,7 +258,6 @@ typesafe_sdk::live_typesafe_cases! {
     numeric_date_and_other_numbers {
         state: json!({ "message": "I need 2 appointments, preferably on 2026-11-12, and my case number is 7421." }),
         expect: {
-            QuestionKey::contains_date_reference => noul { yes > 0.85 },
             QuestionKey::contains_full_absolute_numeric_date => noul { yes > 0.80 },
             QuestionKey::contains_numeric_day_and_month => noul { no > 0.80 },
         },
